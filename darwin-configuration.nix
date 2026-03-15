@@ -5,8 +5,12 @@
 
   # Enables Rosetta package support when needed on Apple Silicon.
   nixpkgs.hostPlatform = "aarch64-darwin";
+  nixpkgs.config.allowUnfree = true;
 
   programs.zsh.enable = true;
+
+  # Required for options that now apply to a specific macOS user.
+  system.primaryUser = "gfernandez";
 
   # No Homebrew module enabled: this config is Nix-only.
 

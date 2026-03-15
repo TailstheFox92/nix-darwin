@@ -77,3 +77,66 @@ Potentially unresolved or needs manual decision:
 
 - Add shell aliases, git settings, and dotfiles directly in `home.nix`.
 - Pin `nixpkgs` to a stable release after initial migration if preferred.
+
+## Apple Silicon compatibility notes
+
+The initial migration included a few GUI apps that currently fail on `aarch64-darwin`
+or are marked broken in nixpkgs. These were removed from `home.packages` so
+`nix-darwin` can build cleanly:
+
+- `dropbox` (not available for `aarch64-darwin`)
+- `gimp` (not available for `aarch64-darwin`)
+- `github-desktop` (not available for `aarch64-darwin`)
+- `retroarch` (currently marked broken)
+- `warp-terminal` (build failure while unpacking DMG)
+
+If you still want these apps, install/manage them outside Nix (for example with
+Homebrew casks or App Store downloads).
+
+## Remove only Homebrew packages replaced by Nix (automated)
+
+If you want to keep Nix packages and only remove overlapping Homebrew installs,
+use this process.
+
+1. Review formulas/casks originally inventoried for migration:
+
+```bash
+cat brew-formulas.txt
+cat brew-casks.txt
+```
+
+2. Dry run: show which of those are still installed in Homebrew right now:
+
+```bash
+echo "Formulas that would be removed:" 
+while IFS= read -r f; do
+  [ -n "$f" ] && brew list --formula "$f" >/dev/null 2>&1 && echo "  $f"
+done < brew-formulas.txt
+
+echo "Casks that would be removed:"
+while IFS= read -r c; do
+  [ -n "$c" ] && brew list --cask "$c" >/dev/null 2>&1 && echo "  $c"
+done < brew-casks.txt
+```
+
+3. Remove only the overlapping formulas/casks:
+
+```bash
+while IFS= read -r f; do
+  [ -n "$f" ] && brew list --formula "$f" >/dev/null 2>&1 && brew uninstall --formula "$f"
+done < brew-formulas.txt
+
+while IFS= read -r c; do
+  [ -n "$c" ] && brew list --cask "$c" >/dev/null 2>&1 && brew uninstall --cask "$c"
+done < brew-casks.txt
+```
+
+4. Optional cleanup:
+
+```bash
+brew autoremove
+brew cleanup
+```
+
+Tip: if a package appears in these files but is not actually managed by your
+current Nix config, remove it from `brew-formulas.txt` / `brew-casks.txt` first.

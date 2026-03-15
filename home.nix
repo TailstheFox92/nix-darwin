@@ -30,15 +30,10 @@
     # Brew casks with Nix equivalents
     bitwarden-desktop
     discord
-    dropbox
-    gimp
-    github-desktop
     iina
     obsidian
-    retroarch
     thunderbird
     vscode
-    warp-terminal
   ];
 
   programs.git.enable = true;
