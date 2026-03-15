@@ -105,30 +105,27 @@ cat brew-formulas.txt
 cat brew-casks.txt
 ```
 
-2. Dry run: show which of those are still installed in Homebrew right now:
+2. Dry run / helper scripts
+
+There are two helper scripts in the `scripts/` folder. They are explicit
+`bash` scripts (shebang) and are dry-run safe by default.
+
+List installed inventory entries:
 
 ```bash
-echo "Formulas that would be removed:" 
-while IFS= read -r f; do
-  [ -n "$f" ] && brew list --formula "$f" >/dev/null 2>&1 && echo "  $f"
-done < brew-formulas.txt
-
-echo "Casks that would be removed:"
-while IFS= read -r c; do
-  [ -n "$c" ] && brew list --cask "$c" >/dev/null 2>&1 && echo "  $c"
-done < brew-casks.txt
+bash scripts/list-brew-migrated.sh
 ```
 
-3. Remove only the overlapping formulas/casks:
+Run a dry-run of removals (default):
 
 ```bash
-while IFS= read -r f; do
-  [ -n "$f" ] && brew list --formula "$f" >/dev/null 2>&1 && brew uninstall --formula "$f"
-done < brew-formulas.txt
+bash scripts/remove-brew-migrated.sh
+```
 
-while IFS= read -r c; do
-  [ -n "$c" ] && brew list --cask "$c" >/dev/null 2>&1 && brew uninstall --cask "$c"
-done < brew-casks.txt
+To actually perform uninstalls, pass `--apply`:
+
+```bash
+bash scripts/remove-brew-migrated.sh --apply
 ```
 
 4. Optional cleanup:
