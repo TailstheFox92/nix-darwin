@@ -10,7 +10,6 @@ grep
 koekeishiya/formulae/yabai
 libxmp
 llvm
-molten-vk
 neovim
 ninja
 swift
