@@ -1,0 +1,17 @@
+aria2
+cmake
+curl
+fastfetch
+ffmpeg
+fzf
+gcc
+git
+grep
+koekeishiya/formulae/yabai
+libxmp
+llvm
+molten-vk
+neovim
+ninja
+swift
+yt-dlp

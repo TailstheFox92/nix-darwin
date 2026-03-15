@@ -1,0 +1,17 @@
+bitwarden
+discord
+dropbox
+font-open-sans
+gimp
+github
+iina
+microsoft-office
+obsidian
+retroarch
+steam
+the-unarchiver
+thunderbird
+visual-studio-code
+warp
+waterfox
+xiv-on-mac
